@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>NuvoxAgency — Brand, web and motion studio</title>
+<meta name="description" content="Nuvox is a creative digital agency for branding, UI/UX, web development, motion graphics, social media, UGC ads, e-commerce (Shopify, Etsy, eBay, Amazon KDP, Gumroad), photography and video.">
+<!-- After you buy the domain, put the real address here and in og:url -->
+<link rel="canonical" href="https://nuvoxagency.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NuvoxAgency">
+<meta property="og:title" content="NuvoxAgency — Brand, web and motion studio">
+<meta property="og:description" content="Branding, web, motion and content for teams that want to stand out.">
+<meta property="og:url" content="https://nuvoxagency.com/">
+<!-- Link previews (LinkedIn, WhatsApp, Slack) use this image: 1200x630 px, JPG -->
+<meta property="og:image" content="https://nuvoxagency.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NuvoxAgency","url":"https://nuvoxagency.com/","email":"hello@nuvoxagency.com","description":"Creative digital agency: branding, UI/UX, web development, motion graphics, social media, UGC ads, e-commerce (Shopify, Etsy, eBay, Amazon KDP, Gumroad), photography and video."}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22><rect width=%2210%22 height=%2210%22 fill=%22%23000%22/><circle cx=%225%22 cy=%225%22 r=%223%22 fill=%22%23fff%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#pre,.pager,.count{display:none}html,body{overflow:auto!important;height:auto!important}#deck{position:static!important}.scr{position:relative!important;visibility:visible!important;min-height:100vh}</style></noscript>
+<script defer src="js/config.js"></script>
+<script defer src="js/projects.js"></script>
+<script defer src="js/logo-dots.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header>
+ <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml" aria-hidden="true"><span>Menu</span><span>Close</span></span></button>
+ <a class="mark" data-go="home" href="index.html" aria-label="NuvoxAgency home"><b>Nuvox</b><i>Agency</i></a>
+ <a class="cta" data-go="contact" href="#contact">Let’s talk</a>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main menu">
+ <div class="menu-in">
+  <ol class="mlinks">
+   <li><a data-go="home" href="index.html" style="--i:0"><em>00</em>Home</a></li>
+   <li><a data-go="portfolio" href="#portfolio" style="--i:1"><em>01</em>Work</a></li>
+   <li><a data-go="services" href="#services" style="--i:2"><em>02</em>Services</a></li>
+   <li><a data-go="about" href="#about" style="--i:3"><em>03</em>About</a></li>
+   <li><a data-go="faqs" href="#faqs" style="--i:4"><em>04</em>FAQs</a></li>
+   <li><a data-go="contact" href="#contact" style="--i:5"><em>05</em>Contact</a></li>
+  </ol>
+  <div class="maside">
+   <div><span>New business</span><a class="mm" id="mmail" href="mailto:hello@nuvoxagency.com">hello@nuvoxagency.com</a></div>
+   <div id="msoc"></div>
+   <a class="btn" data-go="contact" href="#contact">Start a project</a>
+  </div>
+ </div>
+</nav>
+
+<nav class="pager" id="pager" aria-label="Screens"></nav>
+<div class="count" id="count" aria-hidden="true"><b>01</b><span>/</span><i>09</i><em>Home</em></div>
+
+<main id="deck">
+<!-- 1 · Home -->
+<section class="scr hero" id="home" data-sec="home" data-label="Home">
+ <canvas id="cv" tabindex="0" role="button" aria-label="NuvoxAgency halftone logo. Press to see our work"></canvas>
+ <div class="hint">Hover the dots.<br>Click to step inside.<i></i></div>
+ <div class="mhint" aria-hidden="true">Tap the dots to step inside<i></i></div>
+ <div class="tag">Brand, web and motion<br>for teams that want to stand out.</div>
+ <h1 id="wm"><span><b>Nuvox</b><i>Agency</i></span></h1>
+</section>
+
+<!-- 2 · Work -->
+<section class="scr" id="portfolio" data-sec="portfolio" data-label="Work"><div class="wk-amb" id="wkAmb" aria-hidden="true"></div><div class="wrap work2">
+ <!-- left: the projects as a deck of cards; drag, swipe or scroll to flip through them -->
+ <div class="wk-stage">
+  <span class="wk-big" id="wkBig" aria-hidden="true">01</span>
+  <div class="wk-stack" id="wkStack" aria-label="Client projects"></div>
+  <div class="wk-nav"><button type="button" class="rb" id="wkPrev" aria-label="Previous project">←</button><p class="wk-hint"><span class="wk-dsk">Drag the card or use the arrows</span><span class="wk-mob">Swipe the card sideways</span></p><button type="button" class="rb" id="wkNext" aria-label="Next project">→</button></div>
+ </div>
+ <!-- right: details of the project on top -->
+ <div class="wk-info">
+  <h2 class="doepic"><span>Do Epic</span><canvas class="tile" id="tile" width="160" height="160"></canvas><span class="de-rot" id="rot"><span class="de-w">design</span><span class="de-w">dev</span><span class="de-w">Social</span><span class="de-w">Creative</span></span></h2>
+  <div class="wbar"><h3 class="tabs"><span class="on">Clients</span></h3><ul class="wstats" id="wstats"></ul></div>
+  <div class="wk-detail" id="wkDetail" aria-live="polite"></div>
+  <ol class="wk-list" id="wkList" aria-label="All clients"></ol>
+ </div>
+</div></section>
+
+<!-- 3 · Services -->
+<section class="scr" id="services" data-sec="services" data-label="Services"><div class="wrap two svc">
+ <div>
+  <h2 class="hd">Services<i>.</i></h2>
+  <p class="l">Everything a brand needs to look sharp and move well. Pick a service to see how we help.</p>
+  <ol class="slist" id="sl" role="tablist" aria-label="Services" aria-orientation="vertical"></ol>
+ </div>
+ <div class="sp" id="sp" role="tabpanel"></div>
+</div></section>
+
+<!-- 4 · About: who we are + beliefs -->
+<section class="scr" id="about" data-sec="about" data-label="About"><div class="wrap two">
+ <div>
+  <h2 class="hd">More Than Ideas.<br><i>We Create Impact.</i></h2>
+  <p class="l">Nuvox is a creative digital agency bringing together strategy, design, technology and storytelling. We turn ideas into brand experiences that help businesses communicate with clarity and confidence.</p>
+  <a class="btn" data-go="contact" href="#contact">Start a Project</a>
+ </div>
+ <div class="bk">
+  <p class="eb">What we believe</p>
+  <article><h3><em>01</em>Think Creatively</h3><p>We approach every project with fresh thinking, curiosity, and a clear creative direction.</p></article>
+  <article><h3><em>02</em>Build With Purpose</h3><p>We believe great design should do more than look good. It should communicate, connect, and deliver value.</p></article>
+  <article><h3><em>03</em>Create What Matters</h3><p>We create meaningful digital experiences and visual stories that help brands move forward.</p></article>
+ </div>
+</div></section>
+
+<!-- 5 · Team -->
+<section class="scr" id="team" data-sec="about" data-label="Team"><div class="wrap team">
+ <div class="thead">
+  <div><h3 class="hd">The people<br><i>behind Nuvox.</i></h3></div>
+  <p class="l">A small, senior team covering every part of the creative stack, so your project never gets passed around.</p>
+ </div>
+ <ul class="tm" id="tm" aria-label="Team"></ul>
+</div></section>
+
+<!-- 6 · FAQs -->
+<section class="scr" id="faqs" data-sec="faqs" data-label="FAQs"><div class="wrap two">
+ <div>
+  <h2 class="hd">Questions?<br><i>We’ve Got Answers.</i></h2>
+  <div class="fgt" id="fgt" role="tablist" aria-label="FAQ topics"></div>
+ </div>
+ <div id="fqs"></div>
+</div></section>
+
+<!-- 7 · Contact -->
+<section class="scr" id="contact" data-sec="contact" data-label="Contact"><div class="wrap two ct">
+ <div>
+  <h2 class="hd">Let’s make<br><i>something epic.</i></h2>
+  <p class="l">Tell us what you’re building. We reply within two working days.</p>
+  <a class="m" id="cmail" href="mailto:hello@nuvoxagency.com">hello@nuvoxagency.com</a>
+  <div class="ci" id="ci"></div>
+ </div>
+ <!-- Netlify Forms: detected automatically when the site is deployed on Netlify -->
+ <form class="cf" id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="_gotcha" novalidate>
+  <input type="hidden" name="form-name" value="contact">
+  <input type="hidden" name="services" value="">
+  <input type="hidden" name="_subject" value="">
+  <div class="fr">
+   <label>Your name *<input name="name" required autocomplete="name"></label>
+   <label>Work email *<input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <div class="fr">
+   <label>Company<input name="company" autocomplete="organization"></label>
+   <label>Budget<select name="budget"><option value="">Select a range</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option><option>Not sure yet</option></select></label>
+  </div>
+  <fieldset><legend>What do you need?</legend><div class="chips" id="chips"></div></fieldset>
+  <label>Project details *<textarea name="message" required placeholder="Goals, timeline, links to anything we should see"></textarea></label>
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="fsend"><button class="btn" type="submit">Send enquiry</button><p class="fmsg" id="fmsg" role="status" aria-live="polite"></p></div>
+ </form>
+ <footer class="cbar" id="ft"></footer>
+</div></section>
+</main>
+
+<section id="pj" aria-label="Case study"></section>
+<div id="pre"><p aria-live="polite"></p><b><i></i></b></div>
+</body>
+</html>
