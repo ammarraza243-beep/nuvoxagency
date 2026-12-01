@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Illustrated avatar of Ali Abbas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4a36"/><stop offset="1" stop-color="#1a2218"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b2a45"/><stop offset="1" stop-color="#4a1a2f"/></linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <!-- shirt -->
+  <path d="M22 200 C26 166 54 150 100 150 C146 150 174 166 178 200Z" fill="url(#shirt)"/>
+  <!-- neck -->
+  <path d="M85 120 H115 V152 C115 162 85 162 85 152Z" fill="#c08a67"/>
+  <path d="M85 132 C94 140 106 140 115 132 V140 C106 146 94 146 85 140Z" fill="#a8765a"/>
+  <!-- collar -->
+  <path d="M80 148 L100 170 L90 182 L70 156Z" fill="#7d3452"/>
+  <path d="M120 148 L100 170 L110 182 L130 156Z" fill="#7d3452"/>
+  <path d="M100 170 V200" stroke="#3a1424" stroke-width="2"/>
+  <circle cx="100" cy="186" r="2.2" fill="#d9c3cc"/>
+  <!-- ears -->
+  <ellipse cx="66" cy="100" rx="7" ry="11" fill="#cf9876"/>
+  <ellipse cx="134" cy="100" rx="7" ry="11" fill="#cf9876"/>
+  <!-- face (slightly narrower) -->
+  <path d="M69 86 C69 62 83 52 100 52 C117 52 131 62 131 86 V106 C131 128 117 142 100 142 C83 142 69 128 69 106Z" fill="#d6a07d"/>
+  <!-- jaw beard + goatee -->
+  <path d="M69 98 C70 116 76 131 88 138 C94 141 106 141 112 138 C124 131 130 116 131 98 C129 110 125 118 119 124 C115 128 112 130 108 131 L108 126 C104 124 96 124 92 126 L92 131 C88 130 85 128 81 124 C75 118 71 110 69 98Z" fill="#231915"/>
+  <!-- moustache -->
+  <path d="M88 115 C93 111 107 111 112 115 C108 117 103 116 100 115 C97 116 92 117 88 115Z" fill="#231915"/>
+  <!-- calm mouth -->
+  <path d="M93 121 C97 122.5 103 122.5 107 121" fill="none" stroke="#9a5a4a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M100 94 C98 102 96 106 97 108 C99 110 102 110 104 108" fill="none" stroke="#b07a5c" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- eyes + brows -->
+  <ellipse cx="88" cy="95" rx="3.2" ry="3.6" fill="#1e1612"/>
+  <ellipse cx="112" cy="95" rx="3.2" ry="3.6" fill="#1e1612"/>
+  <circle cx="89.1" cy="93.9" r=".9" fill="#fff"/><circle cx="113.1" cy="93.9" r=".9" fill="#fff"/>
+  <path d="M79 84 C84 81 91 81 95 83" fill="none" stroke="#1f1611" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M105 83 C109 81 116 81 121 84" fill="none" stroke="#1f1611" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- clear round glasses -->
+  <g fill="rgba(255,255,255,.12)" stroke="#e4d6b8" stroke-width="2.2">
+    <rect x="75" y="84" width="25" height="22" rx="9"/>
+    <rect x="102" y="84" width="25" height="22" rx="9"/>
+  </g>
+  <path d="M98 90 C99.5 88 102 88 104 90" fill="none" stroke="#e4d6b8" stroke-width="2"/>
+  <path d="M75 92 L68 90 M127 92 L134 90" stroke="#e4d6b8" stroke-width="2"/>
+  <path d="M79 88 L84 86" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  <!-- swept-up hair -->
+  <path d="M66 90 C60 62 70 38 98 30 C116 25 138 34 140 56 C142 66 138 78 134 90 C132 76 128 68 122 64 C110 66 92 66 78 62 C72 70 69 78 66 90Z" fill="#181210"/>
+  <path d="M80 50 C92 34 116 30 132 40 C118 38 100 42 86 54Z" fill="#2d221c"/>
+  <path d="M96 34 C108 28 124 30 134 38" fill="none" stroke="#3a2c24" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
