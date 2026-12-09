@@ -372,7 +372,7 @@ $('#msoc').outerHTML=soc.length?`<div><span>Follow</span><div class="msoc">${soc
 /* ---------- contact + form ---------- */
 $('#cmail').href='mailto:'+email;$('#cmail').textContent=email;
 $('#ci').innerHTML=[
- C.whatsapp?`<div><span>WhatsApp</span><a href="https://wa.me/${esc(String(C.whatsapp).replace(/\D/g,''))}" target="_blank" rel="noopener">Message us →</a></div>`:'',
+ C.whatsapp?`<div><span>WhatsApp</span><a href="https://wa.me/${esc(String(C.whatsapp).replace(/\D/g,''))}" target="_blank" rel="noopener">${esc(C.whatsappText||'Message us')} →</a></div>`:'',
  C.calendly?`<div><span>Prefer to talk?</span><a href="${esc(C.calendly)}" target="_blank" rel="noopener">Book a 20-min call →</a></div>`:'',
  C.location?`<div><span>Based in</span><p>${esc(C.location)}</p></div>`:'',
  `<div><span>Response time</span><p>Within two working days</p></div>`].join('');

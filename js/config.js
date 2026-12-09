@@ -11,7 +11,8 @@ window.NUVOX_CONFIG = {
   web3formsKey: '5000264a-937f-4bf1-a24b-c04d08b656b1',
 
   /* WhatsApp number in international format, digits only, e.g. '923001234567' */
-  whatsapp: '',
+  whatsapp: '923391351111',
+  whatsappText: '+92 339 1351111',
 
   /* Booking link, e.g. 'https://calendly.com/nuvox/intro-call' */
   calendly: '',
