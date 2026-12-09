@@ -323,6 +323,9 @@ header{mix-blend-mode:normal;padding-bottom:28px;background:linear-gradient(to b
 .ci span{display:block;font-size:13px;color:var(--g);margin-bottom:4px}
 .ci a,.ci p{font-size:clamp(15px,1.2vw,19px);font-weight:300;line-height:1.35}
 .ci a{border-bottom:1px solid #555;transition:border-color .3s}.ci a:hover{border-color:#fff}
+.ci a.wa{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid #555;border-radius:50%;color:#fff;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.ci a.wa svg{width:24px;height:24px}
+.ci a.wa:hover,.ci a.wa:focus-visible{background:#25d366;border-color:#25d366;color:#000;transform:scale(1.06)}
 .cf{display:grid;gap:2.4vh;margin-right:40px}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .cf label{display:grid;gap:6px;font-size:13px;color:var(--g)}
