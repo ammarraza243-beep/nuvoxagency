@@ -44,7 +44,16 @@ window.NUVOX_CONFIG = {
     { name: 'Syed Amar', role: ['Google Ads Specialist', 'Meta Ads and SMM'], photo: 'assets/team/syed-amar-avatar.svg', focus: '50% 48%', zoom: 1.3 },
     { name: 'Ali Abbas', role: ['Professional Graphic Designs', 'E-Com Specialist'], photo: 'assets/team/ali-abbas-avatar.svg', focus: '50% 48%', zoom: 1.3 }
   ],
-  team: { title: 'Our Team Members', text: '' },
+  team: {
+    title: 'Our Team Members', text: '',
+    /* Shown as smaller cards after the founders. Rename them when you have real names. */
+    members: [
+      { name: 'Member A', role: ['Automation Expert', 'n8n, Zapier & AI workflows'] },
+      { name: 'Member B', role: ['Web Developer', 'Shopify & WordPress sites'] },
+      { name: 'Member C', role: ['Video Editor', 'Reels, ads & motion graphics'] },
+      { name: 'Member D', role: ['SEO & Content Writer', 'Copy, blogs & UGC scripts'] }
+    ]
+  },
 
   /* The sample projects in js/projects.js are marked placeholder: true.
      Set this to false once you have added your real projects,
