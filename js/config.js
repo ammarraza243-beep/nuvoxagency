@@ -41,10 +41,10 @@ window.NUVOX_CONFIG = {
        focus = where the face is ('left% top%'), zoom = how close the crop is (1 = whole photo).
      team: the card shown after the founders. */
   founders: [
-    { name: 'Syed Amar', role: 'Founder', photo: 'assets/team/syed-amar-avatar.svg', focus: '50% 48%', zoom: 1.3 },
-    { name: 'Ali Abbas', role: 'Co-Founder', photo: 'assets/team/ali-abbas-avatar.svg', focus: '50% 48%', zoom: 1.3 }
+    { name: 'Syed Amar', role: ['Google Ads Specialist', 'Meta Ads and SMM'], photo: 'assets/team/syed-amar-avatar.svg', focus: '50% 48%', zoom: 1.3 },
+    { name: 'Ali Abbas', role: ['Professional Graphic Designs', 'E-Com Specialist'], photo: 'assets/team/ali-abbas-avatar.svg', focus: '50% 48%', zoom: 1.3 }
   ],
-  team: { title: 'Other Services', text: 'Our experienced team members' },
+  team: { title: 'Our Team Members', text: '' },
 
   /* The sample projects in js/projects.js are marked placeholder: true.
      Set this to false once you have added your real projects,

@@ -4,7 +4,7 @@ const LIST=(window.NUVOX_PROJECTS||[]).filter(p=>C.showPlaceholders!==false||!p.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sleep=t=>new Promise(r=>setTimeout(r,t));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.76,0,.24,1)',O='cubic-bezier(.22,1,.36,1)',DUR=1050;
-const TITLES={home:'NuvoxAgency — Brand, web and motion studio',portfolio:'Work — NuvoxAgency',services:'Services — NuvoxAgency',about:'About — NuvoxAgency',faqs:'FAQs — NuvoxAgency',contact:'Contact — NuvoxAgency'};
+const TITLES={home:'NuvoxAgency — Brand, web and motion studio',portfolio:'Work — NuvoxAgency',services:'Services — NuvoxAgency',about:'Team — NuvoxAgency',faqs:'FAQs — NuvoxAgency',contact:'Contact — NuvoxAgency'};
 const H=document.documentElement,pj=$('#pj'),mb=$('#mb'),deck=$('#deck');
 const PATH=()=>location.pathname+location.search,pad=n=>String(n).padStart(2,'0');
 const mod=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0;
@@ -359,8 +359,8 @@ $('#fqs').addEventListener('click',e=>{const b=e.target.closest('.fi>button');if
 
 /* ---------- team (from js/config.js) ---------- */
 const initials=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join('');
-$('#tm').innerHTML=(C.founders||[]).map(m=>`<li class="lead"><span class="av">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}, ${esc(m.role)}" style="object-position:${esc(m.focus||'50% 30%')};transform-origin:${esc(m.focus||'50% 30%')};transform:scale(${+m.zoom||1})">`:esc(initials(m.name))}</span><div><b>${esc(m.name)}</b><span>${esc(m.role)}</span></div></li>`).join('')
- +(C.team&&C.team.title?`<li class="grp"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><div><b>${esc(C.team.title)}</b><span>${esc(C.team.text||'')}</span></div></li>`:'');
+$('#tm').innerHTML=(C.founders||[]).map(m=>`<li class="lead"><span class="av">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}, ${esc([].concat(m.role||[]).join(', '))}" style="object-position:${esc(m.focus||'50% 30%')};transform-origin:${esc(m.focus||'50% 30%')};transform:scale(${+m.zoom||1})">`:esc(initials(m.name))}</span><div><b>${esc(m.name)}</b>${[].concat(m.role||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div></li>`).join('')
+ +(C.team&&C.team.title?`<li class="grp"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><div><b>${esc(C.team.title)}</b>${C.team.text?`<span>${esc(C.team.text)}</span>`:''}</div></li>`:'');
 /* ---------- footer + menu details (built from js/config.js) ---------- */
 const email=C.email||'hello@nuvoxagency.com',soc=Object.entries(C.socials||{}).filter(([,u])=>u);
 const socLinks=soc.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
