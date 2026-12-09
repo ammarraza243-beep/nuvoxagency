@@ -23,7 +23,7 @@ window.NUVOX_CONFIG = {
   /* Social profiles: paste full URLs. Empty ones are hidden. */
   socials: {
     LinkedIn: '',
-    Instagram: '',
+    Instagram: 'https://www.instagram.com/nuvoxagency/',
     Behance: '',
     Dribbble: ''
   },
