@@ -326,6 +326,8 @@ header{mix-blend-mode:normal;padding-bottom:28px;background:linear-gradient(to b
 .ci a.wa{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid #555;border-radius:50%;color:#fff;transition:background .3s,border-color .3s,color .3s,transform .3s}
 .ci a.wa svg{width:24px;height:24px}
 .ci a.wa:hover,.ci a.wa:focus-visible{background:#25d366;border-color:#25d366;color:#000;transform:scale(1.06)}
+.ci .ico{display:flex;gap:12px}
+.ci a.ig:hover,.ci a.ig:focus-visible{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);border-color:#e1306c;color:#fff}
 .cf{display:grid;gap:2.4vh;margin-right:40px}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .cf label{display:grid;gap:6px;font-size:13px;color:var(--g)}
