@@ -4,7 +4,7 @@ const LIST=(window.NUVOX_PROJECTS||[]).filter(p=>C.showPlaceholders!==false||!p.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sleep=t=>new Promise(r=>setTimeout(r,t));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.76,0,.24,1)',O='cubic-bezier(.22,1,.36,1)',DUR=1050;
-const TITLES={home:'NuvoxAgency — Brand, web and motion studio',portfolio:'Work — NuvoxAgency',services:'Services — NuvoxAgency',about:'Team — NuvoxAgency',faqs:'FAQs — NuvoxAgency',contact:'Contact — NuvoxAgency'};
+const TITLES={home:'NuvoxAgency | Branding, Web Design & Social Media Agency',portfolio:'Work — NuvoxAgency',services:'Services — NuvoxAgency',about:'Team — NuvoxAgency',faqs:'FAQs — NuvoxAgency',contact:'Contact — NuvoxAgency'};
 const H=document.documentElement,pj=$('#pj'),mb=$('#mb'),deck=$('#deck');
 const PATH=()=>location.pathname+location.search,pad=n=>String(n).padStart(2,'0');
 const mod=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0;
@@ -342,6 +342,8 @@ const SVW={
  photo:[['burrak-organization','burrak-organization/reel-01.mp4','Reel cut from a lecture']],
  ugc:[['','ugc/doll-ad.mp4','Made with AI','AI UGC ad']], /* no case study: empty slug, title in 4th place, poster is the same name .jpg */
  shop:[['ibtaal-fragrance','ibtaal/blue-diamond.jpg','Product launch'],['ibtaal-fragrance','ibtaal/velvet-rush.jpg','Product launch'],['ibtaal-fragrance','ibtaal/infinity.jpg','Product launch'],['ibtaal-fragrance','ibtaal/urban-virtue.jpg','Product launch']]};
+/* each service also has its own page for search engines (built by nuvox-seo/build.py) */
+const SVP={'brand':'branding-identity','ui':'ui-ux-design','web':'web-development','mkt':'digital-marketing','social':'social-media','motion':'motion-graphics','photo':'photography-video','ugc':'ugc-ads','shop':'ecommerce'};
 const svWork=k=>{const a=(SVW[k]||[]).map(([slug,f,t,n])=>({i:slugIndex(slug),f:'assets/work/'+f,t,n})).filter(x=>x.i>=0||x.n);if(!a.length)return'';
  return `<div class="sg sw-w" style="--n:${a.length}">${a.map(x=>{const p=LIST[x.i],v=/\.mp4$/.test(x.f);
   if(!p){const po=esc(x.f.replace(/\.mp4$/,'.jpg'));return `<div class="sw-t vid"><img class="bd" src="${po}" alt=""><video src="${esc(x.f)}" poster="${po}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(x.n)}"></video><span><b>${esc(x.n)}</b>${esc(x.t)}</span></div>`}
@@ -355,7 +357,7 @@ addEventListener('resize',placeSp);
 function svc(i,anim){svi=i;const s=SV[i],p=$('#sp');placeSp();
  $$('#sl [role=tab]').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
  p.setAttribute('aria-labelledby','st'+i);
- p.innerHTML=`${svWork(s.art)||`<div class="sg">${svArt(s.art)}</div>`}<div class="sb"><h3>${esc(s.name)}</h3><p class="sd">${esc(s.desc)}</p><div class="scols"><div><span class="sl">How we help you</span><ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div><span class="sl">What you get</span><ul class="get">${s.get.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div></div>${s.proof?`<p class="proof"><b>In practice</b>${esc(s.proof)}</p>`:''}</div>`;
+ p.innerHTML=`${svWork(s.art)||`<div class="sg">${svArt(s.art)}</div>`}<div class="sb"><h3>${esc(s.name)}</h3><p class="sd">${esc(s.desc)}</p><div class="scols"><div><span class="sl">How we help you</span><ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div><span class="sl">What you get</span><ul class="get">${s.get.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div></div>${s.proof?`<p class="proof"><b>In practice</b>${esc(s.proof)}</p>`:''}<a class="more" href="services/${SVP[s.art]}.html">More about ${esc(s.name)} →</a></div>`;
  fixVideos(p);
  if(anim&&!RM){p.classList.remove('sw');p.offsetWidth;p.classList.add('sw')}}
 $('#sl').innerHTML=SV.map((s,i)=>`<li><button type="button" role="tab" id="st${i}" aria-controls="sp" aria-selected="${!i}" tabindex="${i?-1:0}" data-s="${i}"><em>${pad(i+1)}</em><span>${esc(s.name)}</span></button></li>`).join('');
@@ -387,7 +389,7 @@ $('#tmb')?.addEventListener('click',()=>{const o=$('#tm').classList.toggle('open
 const email=C.email||'hello@nuvoxagency.com',soc=Object.entries(C.socials||{}).filter(([,u])=>u);
 const socLinks=soc.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
 /* a slim bar at the bottom of Contact replaces the old footer screen */
-$('#ft').innerHTML=`<span>©${new Date().getFullYear()} NuvoxAgency · All rights reserved</span>${soc.length?`<nav aria-label="Social">${socLinks}</nav>`:''}<span><a href="privacy.html">Privacy</a><a data-top href="#">Back to top ↑</a></span>`;
+$('#ft').innerHTML=`<span>©${new Date().getFullYear()} NuvoxAgency · All rights reserved</span>${soc.length?`<nav aria-label="Social">${socLinks}</nav>`:''}<span><a href="services/">Services</a><a href="work/">Work</a><a href="privacy.html">Privacy</a><a data-top href="#">Back to top ↑</a></span>`;
 $('#mmail').href='mailto:'+email;$('#mmail').textContent=email;
 $('#msoc').outerHTML=soc.length?`<div><span>Follow</span><div class="msoc">${socLinks}</div></div>`:'';
 
