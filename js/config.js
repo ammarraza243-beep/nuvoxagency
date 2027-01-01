@@ -49,7 +49,7 @@ window.NUVOX_CONFIG = {
     /* Hidden until the card above is clicked. Full names (first + last) look best. */
     members: [
       { name: 'Ali', role: ['Automation Expert', 'n8n, Zapier & AI workflows'] },
-      { name: 'Mujtaba', role: ['Web Developer', 'Shopify & WordPress sites'] },
+      { name: 'Murtaza', role: ['Web Developer', 'Shopify & WordPress sites'] },
       { name: 'Hussain', role: ['Video Editor', 'Reels, ads & motion graphics'] },
       { name: 'Afra', role: ['SEO & Content Writer', 'Copy, blogs & UGC scripts'] }
     ]

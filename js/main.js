@@ -340,9 +340,11 @@ const SVW={
  social:[['easy-parwaz','easy-parwaz/cover.jpg','Umrah post'],['burrak-organization','burrak-organization/post-01.jpg','Daily content'],['desi-tadka','desi-tadka/tuesday-biryani.jpg','Weekly specials'],['digimads','digimads/brand-is-king.jpg','Brand post']],
  motion:[['burrak-organization','burrak-organization/reel-01.mp4','Reel with Urdu titles']],
  photo:[['burrak-organization','burrak-organization/reel-01.mp4','Reel cut from a lecture']],
+ ugc:[['','ugc/doll-ad.mp4','Made with AI','AI UGC ad']], /* no case study: empty slug, title in 4th place, poster is the same name .jpg */
  shop:[['ibtaal-fragrance','ibtaal/blue-diamond.jpg','Product launch'],['ibtaal-fragrance','ibtaal/velvet-rush.jpg','Product launch'],['ibtaal-fragrance','ibtaal/infinity.jpg','Product launch'],['ibtaal-fragrance','ibtaal/urban-virtue.jpg','Product launch']]};
-const svWork=k=>{const a=(SVW[k]||[]).map(([slug,f,t])=>({i:slugIndex(slug),f:'assets/work/'+f,t})).filter(x=>x.i>=0);if(!a.length)return'';
+const svWork=k=>{const a=(SVW[k]||[]).map(([slug,f,t,n])=>({i:slugIndex(slug),f:'assets/work/'+f,t,n})).filter(x=>x.i>=0||x.n);if(!a.length)return'';
  return `<div class="sg sw-w" style="--n:${a.length}">${a.map(x=>{const p=LIST[x.i],v=/\.mp4$/.test(x.f);
+  if(!p){const po=esc(x.f.replace(/\.mp4$/,'.jpg'));return `<div class="sw-t vid"><img class="bd" src="${po}" alt=""><video src="${esc(x.f)}" poster="${po}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(x.n)}"></video><span><b>${esc(x.n)}</b>${esc(x.t)}</span></div>`}
   return `<a class="sw-t${v?' vid':''}" href="#work/${esc(p.slug)}" data-sw="${x.i}" aria-label="${esc(p.client)}: ${esc(x.t)}. View case study">${v?`${p.cover&&p.cover.src?`<img class="bd" src="${esc(p.cover.src)}" alt="">`:''}<video src="${esc(x.f)}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${esc(x.f)}" alt="" decoding="async">`}<span><b>${esc(p.client)}</b>${esc(x.t)}</span></a>`}).join('')}</div>`};
 $('#sp').addEventListener('click',e=>{const a=e.target.closest('[data-sw]');if(!a||mod(e))return;e.preventDefault();openPJ(+a.dataset.sw,a.getBoundingClientRect(),'push')});
 /* fetch the images once the visitor reaches for the list, so hovering feels instant */
