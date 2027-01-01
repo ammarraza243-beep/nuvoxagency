@@ -332,13 +332,29 @@ addEventListener('popstate',()=>{const hs=decodeURIComponent(location.hash.slice
 /* ---------- services ---------- */
 /* list on the left, detail panel with an illustration on the right.
    On phones the panel opens directly under the tapped service instead. */
+/* Real client work shown for each service: [project slug, file in assets/work, label].
+   A service without an entry here keeps its illustration. */
+const SVW={
+ brand:[['hungry-pizza','hungry/logo.jpg','Logo'],['hungry-pizza','hungry/menu.jpg','Printed menu'],['hungry-pizza','hungry/menu-stand.jpg','Menu stand'],['hungry-pizza','hungry/opening.jpg','Opening post']],
+ mkt:[['digimads','digimads/reach.jpg','Service promo'],['desi-tadka','desi-tadka/sunday-rolls.jpg','Offer post'],['hungry-pizza','hungry/offer.jpg','20% off campaign'],['ibtaal-fragrance','ibtaal/teaser.jpg','Relaunch teaser']],
+ social:[['easy-parwaz','easy-parwaz/cover.jpg','Umrah post'],['burrak-organization','burrak-organization/post-01.jpg','Daily content'],['desi-tadka','desi-tadka/tuesday-biryani.jpg','Weekly specials'],['digimads','digimads/brand-is-king.jpg','Brand post']],
+ motion:[['burrak-organization','burrak-organization/reel-01.mp4','Reel with Urdu titles']],
+ photo:[['burrak-organization','burrak-organization/reel-01.mp4','Reel cut from a lecture']],
+ shop:[['ibtaal-fragrance','ibtaal/blue-diamond.jpg','Product launch'],['ibtaal-fragrance','ibtaal/velvet-rush.jpg','Product launch'],['ibtaal-fragrance','ibtaal/infinity.jpg','Product launch'],['ibtaal-fragrance','ibtaal/urban-virtue.jpg','Product launch']]};
+const svWork=k=>{const a=(SVW[k]||[]).map(([slug,f,t])=>({i:slugIndex(slug),f:'assets/work/'+f,t})).filter(x=>x.i>=0);if(!a.length)return'';
+ return `<div class="sg sw-w" style="--n:${a.length}">${a.map(x=>{const p=LIST[x.i],v=/\.mp4$/.test(x.f);
+  return `<a class="sw-t${v?' vid':''}" href="#work/${esc(p.slug)}" data-sw="${x.i}" aria-label="${esc(p.client)}: ${esc(x.t)}. View case study">${v?`${p.cover&&p.cover.src?`<img class="bd" src="${esc(p.cover.src)}" alt="">`:''}<video src="${esc(x.f)}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${esc(x.f)}" alt="" decoding="async">`}<span><b>${esc(p.client)}</b>${esc(x.t)}</span></a>`}).join('')}</div>`};
+$('#sp').addEventListener('click',e=>{const a=e.target.closest('[data-sw]');if(!a||mod(e))return;e.preventDefault();openPJ(+a.dataset.sw,a.getBoundingClientRect(),'push')});
+/* fetch the images once the visitor reaches for the list, so hovering feels instant */
+$('#sl').addEventListener('pointerenter',()=>{Object.values(SVW).flat().forEach(([,f])=>{if(!/\.mp4$/.test(f))new Image().src='assets/work/'+f})},{once:true});
 let svi=0;const spHome=$('#sp').parentElement,isPhone=()=>matchMedia('(max-width:860px)').matches;
 function placeSp(){const p=$('#sp'),li=$('#st'+svi)?.parentElement;if(isPhone()&&li){if(p.parentElement!==li)li.appendChild(p)}else if(p.parentElement!==spHome)spHome.appendChild(p)}
 addEventListener('resize',placeSp);
 function svc(i,anim){svi=i;const s=SV[i],p=$('#sp');placeSp();
  $$('#sl [role=tab]').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
  p.setAttribute('aria-labelledby','st'+i);
- p.innerHTML=`<div class="sg">${svArt(s.art)}</div><div class="sb"><h3>${esc(s.name)}</h3><p class="sd">${esc(s.desc)}</p><div class="scols"><div><span class="sl">How we help you</span><ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div><span class="sl">What you get</span><ul class="get">${s.get.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div></div>${s.proof?`<p class="proof"><b>In practice</b>${esc(s.proof)}</p>`:''}</div>`;
+ p.innerHTML=`${svWork(s.art)||`<div class="sg">${svArt(s.art)}</div>`}<div class="sb"><h3>${esc(s.name)}</h3><p class="sd">${esc(s.desc)}</p><div class="scols"><div><span class="sl">How we help you</span><ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div><span class="sl">What you get</span><ul class="get">${s.get.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div></div>${s.proof?`<p class="proof"><b>In practice</b>${esc(s.proof)}</p>`:''}</div>`;
+ fixVideos(p);
  if(anim&&!RM){p.classList.remove('sw');p.offsetWidth;p.classList.add('sw')}}
 $('#sl').innerHTML=SV.map((s,i)=>`<li><button type="button" role="tab" id="st${i}" aria-controls="sp" aria-selected="${!i}" tabindex="${i?-1:0}" data-s="${i}"><em>${pad(i+1)}</em><span>${esc(s.name)}</span></button></li>`).join('');
 svc(0);
@@ -360,8 +376,11 @@ $('#fqs').addEventListener('click',e=>{const b=e.target.closest('.fi>button');if
 /* ---------- team (from js/config.js) ---------- */
 const initials=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join('');
 $('#tm').innerHTML=(C.founders||[]).map(m=>`<li class="lead"><span class="av">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}, ${esc([].concat(m.role||[]).join(', '))}" style="object-position:${esc(m.focus||'50% 30%')};transform-origin:${esc(m.focus||'50% 30%')};transform:scale(${+m.zoom||1})">`:esc(initials(m.name))}</span><div><b>${esc(m.name)}</b>${[].concat(m.role||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div></li>`).join('')
- +(C.team&&C.team.title?`<li class="grp"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><div><b>${esc(C.team.title)}</b>${C.team.text?`<span>${esc(C.team.text)}</span>`:''}</div></li>`:'')
- +((C.team&&C.team.members)||[]).map(m=>`<li class="mem"><span class="av" aria-hidden="true">${esc(String(m.name).trim().length<=3?String(m.name).trim():initials(m.name))}</span><div><b>${esc(m.name)}</b>${[].concat(m.role||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div></li>`).join('');
+ +(C.team&&C.team.title?`<li class="grp"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><div><b>${(C.team.members||[]).length?`<button type="button" id="tmb" aria-expanded="false">${esc(C.team.title)}</button>`:esc(C.team.title)}</b>${C.team.text?`<span>${esc(C.team.text)}</span>`:''}</div>${(C.team.members||[]).length?'<s aria-hidden="true"></s>':''}</li>`:'')
+ +((C.team&&C.team.members)||[]).map(m=>`<li class="mem"><span class="av" aria-hidden="true">${esc(initials(m.name))}</span><div><b>${esc(m.name)}</b>${[].concat(m.role||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div></li>`).join('');
+/* the other members stay hidden until their card is clicked */
+$('#tmb')?.addEventListener('click',()=>{const o=$('#tm').classList.toggle('open');$('#tmb').setAttribute('aria-expanded',o);
+ if(o&&isPhone()){const s=$('#team');requestAnimationFrame(()=>s.scrollTo({top:s.scrollHeight,behavior:RM?'auto':'smooth'}))}});
 /* ---------- footer + menu details (built from js/config.js) ---------- */
 const email=C.email||'hello@nuvoxagency.com',soc=Object.entries(C.socials||{}).filter(([,u])=>u);
 const socLinks=soc.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');

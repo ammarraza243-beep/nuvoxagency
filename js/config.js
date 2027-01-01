@@ -45,13 +45,13 @@ window.NUVOX_CONFIG = {
     { name: 'Ali Abbas', role: ['Professional Graphic Designs', 'E-Com Specialist'], photo: 'assets/team/ali-abbas-avatar.svg', focus: '50% 48%', zoom: 1.3 }
   ],
   team: {
-    title: 'Our Team Members', text: '',
-    /* Shown as smaller cards after the founders. Rename them when you have real names. */
+    title: 'Our Team Members', text: 'Click to meet the team',
+    /* Hidden until the card above is clicked. Full names (first + last) look best. */
     members: [
-      { name: 'Ar', role: ['Automation Expert', 'n8n, Zapier & AI workflows'] },
-      { name: 'Ra', role: ['Web Developer', 'Shopify & WordPress sites'] },
-      { name: 'Jh', role: ['Video Editor', 'Reels, ads & motion graphics'] },
-      { name: 'Mz', role: ['SEO & Content Writer', 'Copy, blogs & UGC scripts'] }
+      { name: 'Ali', role: ['Automation Expert', 'n8n, Zapier & AI workflows'] },
+      { name: 'Mujtaba', role: ['Web Developer', 'Shopify & WordPress sites'] },
+      { name: 'Hussain', role: ['Video Editor', 'Reels, ads & motion graphics'] },
+      { name: 'Afra', role: ['SEO & Content Writer', 'Copy, blogs & UGC scripts'] }
     ]
   },
 
