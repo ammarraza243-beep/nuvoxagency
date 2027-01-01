@@ -312,6 +312,29 @@ header{mix-blend-mode:normal;padding-bottom:28px;background:linear-gradient(to b
 .tm li.mem b{font-size:clamp(15px,1.1vw,18px)}
 .tm li.mem span{font-size:12.5px;margin-top:2px}
 .tm li.mem span:first-of-type{color:#fff}
+.tm li.mem span.av{color:#ddd}
+/* members open when the group card is clicked; the button covers the whole card */
+.tm:not(.open) li.mem{display:none}
+.tm.open li.mem{animation:fsw .55s var(--o) both}
+.tm li.grp{position:relative}
+.tm li.grp button{padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left}
+.tm li.grp button:after{content:"";position:absolute;inset:0;border-radius:16px;cursor:pointer}
+.tm li.grp button:focus-visible{outline:none}.tm li.grp button:focus-visible:after{outline:2px solid #fff;outline-offset:2px}
+.tm li.grp s{position:relative;flex:none;width:14px;height:14px;margin-left:auto}
+.tm li.grp s:before,.tm li.grp s:after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:#fff;transition:transform .4s var(--o)}
+.tm li.grp s:after{transform:rotate(90deg)}.tm.open li.grp s:after{transform:none}
+.tm.open li.grp{border-color:#555}
+/* real client work at the top of the service panel */
+.sg.sw-w{height:clamp(170px,31vh,300px);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:6px;align-items:stretch}
+.sw-t{position:relative;display:block;overflow:hidden;border-radius:12px;background:#111}
+.sw-t img,.sw-t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--o)}
+.sw-t.vid video{object-fit:contain}
+.sw-t.vid img.bd{filter:blur(22px) brightness(.2);transform:scale(1.15)}
+.sw-t>span,.sw-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-t:hover img{transform:scale(1.05)}
+.sw-t>span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;font-size:11.5px;line-height:1.3;color:#ddd;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.sw-t b{display:block;font-size:13px;font-weight:500;color:#fff}
+.sw-t:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .fi{border-top:1px solid #222}.fi:last-child{border-bottom:1px solid #222}
 .fi>button{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;text-align:left;padding:2.4vh 0;font-size:clamp(18px,1.7vw,28px);font-weight:500;letter-spacing:-.02em;color:#aaa;transition:color .3s}
 .fi>button:hover,.fi.o>button{color:#fff}
@@ -453,6 +476,8 @@ header{mix-blend-mode:normal;padding-bottom:28px;background:linear-gradient(to b
  .wrap.ft{justify-content:space-between;gap:5vh}
  .slist li .sp{margin:1.2vh 0 2.6vh}
  .slist li .sp .sg{height:clamp(130px,22vh,200px)}
+ .slist li .sp .sg.sw-w{height:auto;grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}
+ .slist li .sp .sw-t{aspect-ratio:4/5}.slist li .sp .sw-t.vid{aspect-ratio:1}
  .pager,.count{display:none}
  .badge,.fl,.rnav,.cf,.ft-top,.thead,.tm,.cbar{margin-right:0}
  .cbar{flex-direction:column;align-items:flex-start}
