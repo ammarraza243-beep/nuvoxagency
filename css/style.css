@@ -324,6 +324,7 @@ header{mix-blend-mode:normal;padding-bottom:28px;background:linear-gradient(to b
 .tm li.grp s:before,.tm li.grp s:after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:#fff;transition:transform .4s var(--o)}
 .tm li.grp s:after{transform:rotate(90deg)}.tm.open li.grp s:after{transform:none}
 .tm.open li.grp{border-color:#555}
+.sp .more{display:inline-block;margin-top:2vh;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#666}.sp .more:hover{text-decoration-color:#fff}
 /* real client work at the top of the service panel */
 .sg.sw-w{height:clamp(170px,31vh,300px);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:6px;align-items:stretch}
 .sw-t{position:relative;display:block;overflow:hidden;border-radius:12px;background:#111}
